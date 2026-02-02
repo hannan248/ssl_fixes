@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Base configuration -->
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="user" />
+        </trust-anchors>
+    </base-config>
+    
+    <!-- Configuration for octabees.com domain -->
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">octabees.com</domain>
+        <domain includeSubdomains="true">notification.octabees.com</domain>
+        <trust-anchors>
+            <!-- Custom certificates -->
+            <certificates src="@raw/sectigo_root"/>
+            <certificates src="@raw/sectigo_intermediate"/>
+            <certificates src="@raw/octabees"/>
+            <!-- System certificates -->
+            <certificates src="system" />
+            <certificates src="user" />
+        </trust-anchors>
+    </domain-config>
+</network-security-config>
